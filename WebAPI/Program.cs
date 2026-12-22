@@ -21,6 +21,10 @@ builder.Services.AddCors();
 
 
 var tokenOptions = builder.Configuration.GetSection("TokenOptions").Get<TokenOptions>();
+if (string.IsNullOrWhiteSpace(tokenOptions?.SecurityKey))
+{
+    throw new InvalidOperationException("TokenOptions:SecurityKey tanimli degil. Kurulum icin README dosyasina bakin.");
+}
 
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
@@ -80,8 +84,8 @@ if (app.Environment.IsDevelopment())
 app.ConfigureCustomExceptionMiddleware();
 app.UseCors(builder=>builder.WithOrigins("http://localhost:4200").AllowAnyHeader());
 app.UseHttpsRedirection();
-app.UseAuthorization();
 app.UseAuthentication();
+app.UseAuthorization();
 
 
 

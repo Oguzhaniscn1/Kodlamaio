@@ -37,6 +37,7 @@ namespace Business.Concrete
         ////[SecuredOperation("product.add,admin")]
         [ValidationAspect(typeof(ProductValidator))]
         //[CacheRemoveAspect("IProductService.Get")]
+        [CacheRemoveAspect("IProductService.Get")]
         public IResult Add(Product product)
         {
             IResult result = BusinessRules.Run(CheckIfProductCountOfCategoryCorrect(product.CategoryId)
@@ -99,8 +100,8 @@ namespace Business.Concrete
         public IResult Update(Product product)
         {
 
-            _productDal.Add(product);
-            return new SuccessResult(Messages.ProductAdded);
+            _productDal.Update(product);
+            return new SuccessResult("ürün güncellendi");
         }
 
         //
